@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evangadi AI Forum - Group 3 Presentation Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORPORATE TECH THEME CONFIGURATION */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #060913;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            align-items: center;
+            padding: 50px 0;
+            font-family: 'Inter', sans-serif;
+            color: #f1f5f9;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background-color: #0b0f19;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 55px 65px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* TYPOGRAPHY MATRIX */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .slide-header {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 35px;
+            border-left: 6px solid #14b8a6;
+            padding-left: 20px;
+        }
+
+        .slide-header h2 {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .slide-header .tagline {
+            font-size: 14px;
+            color: #14b8a6;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        p,
+        li {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* GRID DRIVERS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* VISUAL CARD COMPONENTS */
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .card-highlight {
+            border-color: rgba(20, 184, 166, 0.25);
+            background: linear-gradient(135deg, rgba(11, 15, 25, 0.9) 0%, rgba(20, 184, 166, 0.04) 100%);
+        }
+
+        /* THEME TEAM MATRICES */
+        .team-col {
+            background: rgba(11, 15, 25, 0.8);
+            border-radius: 12px;
+            border-top: 4px solid #334155;
+            padding: 22px;
+        }
+
+        .team-col.pm {
+            border-top-color: #14b8a6;
+            background: linear-gradient(to bottom, rgba(20, 184, 166, 0.04), transparent);
+        }
+
+        .team-col.sm {
+            border-top-color: #3b82f6;
+            background: linear-gradient(to bottom, rgba(59, 130, 246, 0.04), transparent);
+        }
+
+        .team-meta {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .team-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .team-list li {
+            margin-bottom: 9px;
+            color: #cbd5e1;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .team-list li i {
+            font-size: 11px;
+            color: #475569;
+        }
+
+        /* DB SPECIFIC TILES */
+        .db-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+
+        .db-card {
+            background: #111726;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-left: 3px solid #475569;
+            padding: 12px;
+        }
+
+        .db-card.core {
+            border-left-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.02);
+        }
+
+        .db-card.ai {
+            border-left-color: #a855f7;
+            background: rgba(168, 85, 247, 0.02);
+        }
+
+        .db-card h4 {
+            font-size: 14px;
+            font-family: monospace;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .db-card p {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.3;
+            margin-top: 4px;
+        }
+
+        /* CODE TREE CONTAINER */
+        .tree-container {
+            font-family: monospace;
+            background: #05070f;
+            padding: 22px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .tree-folder {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .tree-file {
+            color: #e2e8f0;
+        }
+
+        .tree-meta-file {
+            color: #f43f5e;
+            font-weight: 600;
+        }
+
+        .tree-line {
+            color: #334155;
+        }
+
+        /* CONTROL BAR */
+        .presenter-banner {
+            position: absolute;
+            bottom: 20px;
+            left: 65px;
+            right: 65px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #1e293b;
+            padding-top: 15px;
+            font-size: 11px;
+            color: #475569;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slide" style="justify-content: center; align-items: center; text-align: center;">
+        <div
+            style="background: rgba(20,184,166,0.08); padding: 8px 22px; border-radius: 30px; border: 1px solid rgba(20,184,166,0.2); margin-bottom: 25px;">
+            <span style="color: #14b8a6; font-size: 13px; font-weight: 700; letter-spacing: 3px;">SYSTEM DESIGN
+                DEFENSE</span>
+        </div>
+        <h1 style="font-size: 64px; letter-spacing: -2px; line-height: 1.1; margin-bottom: 15px;">Evangadi AI Forum</h1>
+        <p
+            style="font-size: 20px; color: #e2e8f0; max-width: 850px; margin-bottom: 45px; font-weight: 400; line-height: 1.5;">
+            A full-stack community Q&A system powered by Google Gemini AI, RAG pipelines, and real-time community
+            features — built beyond bootcamp requirements.
+        </p>
+
+        <div
+            style="background: #05070f; border: 1px solid #1e293b; padding: 14px 28px; border-radius: 8px; display: inline-flex; align-items: center; gap: 12px;">
+            <i class="fab fa-github" style="color: #14b8a6; font-size: 20px;"></i>
+            <span
+                style="font-family: monospace; font-size: 14px; color: #cbd5e1; letter-spacing: 0.5px;">https://github.com/Sara716g/evangadi-ai-forumgroup3.git</span>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI NETWORKS BATCH PLATFORM</span>
+            <span>PRESENTER: TSION HABTESILASSEI</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Governance & Structural Alignment</span>
+            <h2>Project Team Organizational Matrix</h2>
+        </div>
+        <div class="container">
+            <div class="grid-4" style="align-items: start; gap: 16px;">
+
+                <div class="team-col pm">
+                    <h4>Tsion Habtesilassei</h4>
+                    <div class="team-meta">Project Manager</div>
+                    <p style="font-size: 12px; margin-top: 8px; color: #64748b;">Roadmap definitions, milestone gating,
+                        system demo delivery, and cross-functional product vision.</p>
+                    <ul class="team-list">
+                        <li><i class="fas fa-cube" style="color: #14b8a6;"></i> <strong>Core Pitch Owner</strong></li>
+                        <li><i class="fas fa-circle-check"></i> Scope Governance</li>
+                    </ul>
+                </div>
+
+                <div class="team-col sm">
+                    <h4>Sara Getachew</h4>
+                    <div class="team-meta">Scrum Master</div>
+                    <p style="font-size: 12px; margin-top: 8px; color: #64748b;">Git repository design, merge control
+                        coordination, ClickUp timeline boards, blocker eradication.</p>
+                    <ul class="team-list">
+                        <li><i class="fab fa-git-alt" style="color: #3b82f6;"></i> <strong>PR Flow Strategy</strong>
+                        </li>
+                        <li><i class="fas fa-repeat"></i> Sprint Management</li>
+                    </ul>
+                </div>
+
+                <div class="team-col">
+                    <h4 style="color: #cbd5e1;">DevOps Engineers</h4>
+                    <div class="team-meta">Backend & Environment Core</div>
+                    <ul class="team-list" style="margin-top: 10px;">
+                        <li><i class="fas fa-server"></i> Nebiyeliul Nigussie</li>
+                        <li><i class="fas fa-network-wired"></i> Ashenaphy Hailu</li>
+                        <li><i class="fas fa-layer-group"></i> Bethlehem Kebede</li>
+                        <li><i class="fas fa-database"></i> Bisrat Kafl</li>
+                        <li><i class="fas fa-terminal"></i> Tinebeb Amsalu</li>
+                    </ul>
+                </div>
+
+                <div class="team-col">
+                    <h4 style="color: #cbd5e1;">QA Officers</h4>
+                    <div class="team-meta">Validation & Stability</div>
+                    <ul class="team-list" style="margin-top: 10px;">
+                        <li><i class="fas fa-vial"></i> Abubeker Mohammed</li>
+                        <li><i class="fas fa-bug"></i> Biniyam Teshome</li>
+                        <li><i class="fas fa-check-double"></i> Gebrehiwot W.</li>
+                        <li><i class="fas fa-clipboard-check"></i> Melese Tikusei</li>
+                        <li><i class="fas fa-microscope"></i> Melat Kiflu</li>
+                        <li><i class="fas fa-shield"></i> Bezawit Beyene</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 1: OPERATIONS SUMMARY</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">System Architecture Blueprint</span>
+            <h2>Monorepo Structure & Local Configuration</h2>
+        </div>
+        <div class="container">
+            <div class="grid-2" style="align-items: start;">
+
+                <div>
+                    <h3 style="font-size: 15px; color: #14b8a6; margin-bottom: 12px;"><i class="fas fa-folder-tree"></i>
+                        Verified Code Repository Mapping</h3>
+                    <div class="tree-container">
+                        <span class="tree-folder">evangadi-ai-forumgroup3/</span><br>
+                        <span class="tree-line">├──</span> <span class="tree-folder">backend/</span><br>
+                        <span class="tree-line">│ ├──</span> <span class="tree-folder">src/</span> <span
+                            class="tree-line" style="color:#475569;">(controllers, routers, runtime
+                            middlewares)</span><br>
+                        <span class="tree-line">│ ├──</span> <span class="tree-folder">uploads/</span> <span
+                            class="tree-line" style="color:#475569;">(local multi-format upload target
+                            buffer)</span><br>
+                        <span class="tree-line">│ ├──</span> <span class="tree-file">.env</span> & <span
+                            class="tree-file">.env.example</span><br>
+                        <span class="tree-line">│ ├──</span> <span class="tree-file">index.js</span> <span
+                            class="tree-line" style="color:#475569;">(main execution gate)</span><br>
+                        <span class="tree-line">│ └──</span> <span class="tree-file">migrate.js</span> <span
+                            class="tree-line" style="color:#14b8a6;">(automated relational table migration
+                            tool)</span><br>
+                        <span class="tree-line">├──</span> <span class="tree-folder">frontend/</span><br>
+                        <span class="tree-line">│ ├──</span> <span class="tree-folder">src/</span> <span
+                            class="tree-line" style="color:#475569;">(UI modules, user profiles, hooks views)</span><br>
+                        <span class="tree-line">│ ├──</span> <span class="tree-file">index.html</span><br>
+                        <span class="tree-line">│ └──</span> <span class="tree-file">vite.config.js</span> <span
+                            class="tree-line" style="color:#475569;">(client compilation parameters)</span><br>
+                        <span class="tree-line">├──</span> <span class="tree-folder">tasks/</span> <span
+                            class="tree-line" style="color:#475569;">(agile backlog configuration reference
+                            data)</span><br>
+                        <span class="tree-line">└──</span> <span class="tree-meta-file">MILESTONE4_SUMMARY.md</span>
+                        <span class="tree-line" style="color:#a855f7;">(proprietary core features manifesto)</span>
+                    </div>
+                </div>
+
+                <div style="padding-top: 10px; display: flex; flex-direction: column; gap: 20px;">
+                    <div class="card card-highlight">
+                        <h4 style="font-size: 15px; color: #ffffff; margin-bottom: 6px;"><i
+                                class="fas fa-arrows-spin"></i> Integrated Environment Decoupling</h4>
+                        <p style="font-size: 14px;">The application layout defines distinct frontend and backend
+                            boundaries. Both systems manage autonomous variable declarations via environment files,
+                            enabling straightforward local runtime deployment.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="font-size: 15px; color: #ffffff; margin-bottom: 6px;"><i class="fas fa-hammer"></i>
+                            Automated `migrate.js` Schema Sync</h4>
+                        <p style="font-size: 14px;">Our engineering team engineered a localized automated table
+                            migration framework. This script guarantees consistent relational table instantiations
+                            across all local servers during collaborative code integrations.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 2: REPOSITORY DESIGN</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Data Engine Topography</span>
+            <h2>Relational Database Topography (15 Production Tables)</h2>
+        </div>
+        <div class="container" style="justify-content: center;">
+            <div class="db-grid">
+
+                <div class="db-card core">
+                    <h4><i class="fas fa-table"></i> users</h4>
+                    <p>Primary access map holding encrypted pass hashes, verification metrics, and roles.</p>
+                </div>
+                <div class="db-card core">
+                    <h4><i class="fas fa-table"></i> user_credentials</h4>
+                    <p>Saves custom structured parameters (employment, localized metadata).</p>
+                </div>
+                <div class="db-card core">
+                    <h4><i class="fas fa-table"></i> email_verifications</h4>
+                    <p>Transient security table handling registry signup expiration codes.</p>
+                </div>
+
+                <div class="db-card core">
+                    <h4><i class="fas fa-table"></i> questions</h4>
+                    <p>Tracks primary structural data elements for custom community user entries.</p>
+                </div>
+                <div class="db-card core">
+                    <h4><i class="fas fa-table"></i> answers</h4>
+                    <p>Relational target nodes storing solutions tied to parent questions via key mapping.</p>
+                </div>
+
+                <div class="db-card">
+                    <h4><i class="fas fa-table"></i> answer_attachments</h4>
+                    <p>Links multi-format paths and sizes directly back to answer entities.</p>
+                </div>
+                <div class="db-card">
+                    <h4><i class="fas fa-table"></i> answer_votes</h4>
+                    <p>Stores binary state tracking logs for answer upvote/downvote actions.</p>
+                </div>
+                <div class="db-card">
+                    <h4><i class="fas fa-table"></i> answer_comments</h4>
+                    <p>Supports granular follow-up nested communications inside targeted answers.</p>
+                </div>
+                <div class="db-card">
+                    <h4><i class="fas fa-table"></i> voice_messages</h4>
+                    <p>Saves paths, duration dimensions, and relational bindings for voice messages.</p>
+                </div>
+                <div class="db-card">
+                    <h4><i class="fas fa-table"></i> notifications</h4>
+                    <p>Powers customized real-time application alert feeds directly to user targets.</p>
+                </div>
+
+                <div class="db-card">
+                    <h4><i class="fas fa-table"></i> password_reset_tokens</h4>
+                    <p>Manages unique security hashes and transactional validity intervals.</p>
+                </div>
+
+                <div class="db-card ai">
+                    <h4><i class="fas fa-table"></i> question_vectors</h4>
+                    <p>Maintains mathematical embeddings used to evaluate identical user drafts.</p>
+                </div>
+                <div class="db-card ai">
+                    <h4><i class="fas fa-table"></i> documents</h4>
+                    <p>Root system registry container for multi-page knowledge reference files.</p>
+                </div>
+                <div class="db-card ai">
+                    <h4><i class="fas fa-table"></i> document_chunks</h4>
+                    <p>Stores parsed text sections processed from large source documents.</p>
+                </div>
+                <div class="db-card ai">
+                    <h4><i class="fas fa-table"></i> document_chunk_vectors</h4>
+                    <p>Holds semantic vectors for real-time Retrieval-Augmented Generation execution.</p>
+                </div>
+
+            </div>
+
+            <div
+                style="margin-top: 30px; background: rgba(15,23,42,0.5); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03); display: flex; justify-content: space-between; align-items: center;">
+                <p style="font-size: 14px; color: #cbd5e1;"><i class="fas fa-diagram-project"
+                        style="color: #14b8a6; margin-right: 6px;"></i> <strong>Referential Consistency Rule:</strong>
+                    Cascading foreign key policies align relational bindings seamlessly between core user accounts and
+                    added extensions.</p>
+                <span style="font-family: monospace; font-size: 12px; color: #a855f7; font-weight: 600;">Vector Indexes
+                    Verified</span>
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 3: STORAGE INFRASTRUCTURE</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Execution Audit</span>
+            <h2>Live Demonstration: Core Foundational Workflows</h2>
+        </div>
+        <div class="container">
+            <div class="grid-2">
+                <div>
+                    <h3 style="margin-bottom: 18px; font-size: 22px; color: #ffffff;">Standard User Flow Verification
+                    </h3>
+                    <p style="margin-bottom: 25px;">Demonstrating system reliability across fundamental endpoints,
+                        validating performance before running custom Milestone 4 features.</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; gap: 14px; align-items: start;">
+                            <div
+                                style="background: #14b8a6; color:#0b0f19; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:700; flex-shrink:0; font-size:13px;">
+                                A</div>
+                            <div>
+                                <strong style="font-size: 15px;">JWT Security Gateways</strong>
+                                <p style="font-size: 13.5px; color: #94a3b8;">Confirms token validation, cookie storage,
+                                    and router safety configurations.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 14px; align-items: start;">
+                            <div
+                                style="background: #14b8a6; color:#0b0f19; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:700; flex-shrink:0; font-size:13px;">
+                                B</div>
+                            <div>
+                                <strong style="font-size: 15px;">Dynamic Asynchronous Board Loading</strong>
+                                <p style="font-size: 13.5px; color: #94a3b8;">Validates relational query assembly from
+                                    our `questions` and `users` data layers.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 14px; align-items: start;">
+                            <div
+                                style="background: #14b8a6; color:#0b0f19; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:700; flex-shrink:0; font-size:13px;">
+                                C</div>
+                            <div>
+                                <strong style="font-size: 15px;">Targeted Answer Insertion</strong>
+                                <p style="font-size: 13.5px; color: #94a3b8;">Saves solution strings mapped directly to
+                                    unique parent entity reference ids.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight"
+                    style="padding: 40px; text-align: center; background: rgba(5,7,15,0.6);">
+                    <i class="fas fa-laptop-code" style="font-size: 55px; color: #14b8a6; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 10px; font-size: 18px;">Switching to Active Application View</h3>
+                    <p style="font-size: 14px; color: #94a3b8; margin-bottom: 22px;">Inspecting network request logs and
+                        verifying local database integration speeds.</p>
+                    <span
+                        style="font-family: monospace; background: #05070f; padding: 8px 16px; border-radius: 4px; color: #a855f7; font-size: 12.5px; border: 1px solid #1e293b;">npm
+                        run dev --local-runtime</span>
+                </div>
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 4: SYSTEM RUNTIME EVALUATION</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Milestone 4 Engine Verification</span>
+            <h2>Live Demonstration: Proprietary Engine Extensions</h2>
+        </div>
+        <div class="container">
+            <div class="grid-3" style="margin-bottom: 25px;">
+                <div class="card card-highlight" style="border-top: 3px solid #14b8a6;">
+                    <h4 style="font-size: 15px; margin-bottom: 6px;"><i class="fas fa-brain"
+                            style="color:#14b8a6; margin-right: 6px;"></i> Google Gemini AI & RAG</h4>
+                    <p style="font-size: 13px; color: #cbd5e1;">Queries high-dimension text embeddings via Google Gemini
+                        models, synthesising instantaneous answers derived straight from contextual internal document
+                        chunks.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid #a855f7; background: rgba(11,15,25,0.5);">
+                    <h4 style="font-size: 15px; margin-bottom: 6px;"><i class="fas fa-cloud-arrow-up"
+                            style="color:#a855f7; margin-right: 6px;"></i> Asset Attachments</h4>
+                    <p style="font-size: 13px; color: #94a3b8;">Handles drag-and-drop binaries natively, checking
+                        parameters against isolated uploads buffers with a strict 10MB filter size threshold.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid #3b82f6; background: rgba(11,15,25,0.5);">
+                    <h4 style="font-size: 15px; margin-bottom: 6px;"><i class="fas fa-microphone"
+                            style="color:#3b82f6; margin-right: 6px;"></i> Real-Time Voice Message</h4>
+                    <p style="font-size: 13px; color: #94a3b8;">Allows localized audio recording strings and downstream
+                        streaming playbacks, mapping runtime variables natively via custom database tables.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="padding: 20px;">
+                    <h4 style="font-size: 15px; margin-bottom: 6px; color: #ffffff;"><i class="fas fa-shield-cat"></i>
+                        Pre-emptive Duplicate Warning UI</h4>
+                    <p style="font-size: 13.5px; color: #94a3b8;">Scans string vector representations in real time
+                        during input drafting, alerting the user to existing matching content to prevent duplication.
+                    </p>
+                </div>
+                <div class="card" style="padding: 20px;">
+                    <h4 style="font-size: 15px; margin-bottom: 6px; color: #ffffff;"><i class="fas fa-sliders"></i>
+                        Central Back-Office Analytics System</h4>
+                    <p style="font-size: 13.5px; color: #94a3b8;">Provides administrative control surfaces, rendering
+                        total server metrics while supporting quick adjustments to user suspension statuses.</p>
+                </div>
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 5: ADVANCED RUNTIME SHOWCASE</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Scope Realization Retrospective</span>
+            <h2>Project Deliverables: Standard vs. Milestone 4 Added Scope</h2>
+        </div>
+        <div class="container">
+            <table
+                style="width: 100%; border-collapse: collapse; background: rgba(15,23,42,0.4); border-radius: 8px; overflow: hidden; border: 1px solid #1e293b;">
+                <thead>
+                    <tr style="background: #111625; border-bottom: 2px solid #1e293b; text-align: left;">
+                        <th
+                            style="padding: 16px; font-size: 14px; color: #14b8a6; font-weight: 600; text-transform: uppercase;">
+                            FUNCTIONAL ARCHITECTURE</th>
+                        <th
+                            style="padding: 16px; font-size: 14px; color: #94a3b8; font-weight: 600; text-transform: uppercase;">
+                            M2 & M3 MANDATED CORE</th>
+                        <th
+                            style="padding: 16px; font-size: 14px; color: #ffffff; background: rgba(20,184,166,0.04); font-weight: 600; text-transform: uppercase;">
+                            MILESTONE 4 UPGRADED IMPLEMENTATION</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 13.5px; color: #cbd5e1;">
+                    <tr style="border-bottom: 1px solid #1e293b;">
+                        <td style="padding: 15px; font-weight: 600; color: #ffffff;">Payload Formats</td>
+                        <td style="padding: 15px; color: #64748b;">Flat Plain Text Inputs (Title, Body Only)</td>
+                        <td style="padding: 15px; background: rgba(20,184,166,0.01);"><strong>Multi-format Asset
+                                Attachments + Native Audio Streaming Pipelines</strong></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #1e293b;">
+                        <td style="padding: 15px; font-weight: 600; color: #ffffff;">System Intelligence</td>
+                        <td style="padding: 15px; color: #64748b;">Manual User Form Responses</td>
+                        <td style="padding: 15px; background: rgba(20,184,166,0.01);"><strong>Autonomous Contextual
+                                Google Gemini AI Answers + Semantic Duplicate Tracking Engine</strong></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #1e293b;">
+                        <td style="padding: 15px; font-weight: 600; color: #ffffff;">Engagement UX</td>
+                        <td style="padding: 15px; color: #64748b;">Static Dashboard Question Feeds</td>
+                        <td style="padding: 15px; background: rgba(20,184,166,0.01);"><strong>Real-time Notifications
+                                Engine, Bookmark Tracking Arrays, Global Dark Mode</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; font-weight: 600; color: #ffffff;">Platform Controls</td>
+                        <td style="padding: 15px; color: #64748b;">Basic Route Permissions Safety Layer</td>
+                        <td style="padding: 15px; background: rgba(20,184,166,0.01);"><strong>Unified Administrative
+                                Dashboard with Comprehensive Metrics Reporting & Enforcement</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 6: STRATEGIC SCOPE RETROSPECTIVE</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Agile Integration Operations</span>
+            <h2>ClickUp Management & Git Collaboration Strategy</h2>
+        </div>
+        <div class="container">
+            <div class="grid-2">
+
+                <div class="card card-highlight" style="background: rgba(5,7,15,0.4);">
+                    <h3 style="font-size: 18px; margin-bottom: 14px; color: #3b82f6;"><i class="fab fa-git-alt"></i>
+                        Collaborative Version Protection</h3>
+                    <p style="font-size: 14px; margin-bottom: 16px;">To preserve operational stability for 13 active
+                        contributors, our repository workflow enforced structured pipeline guardrails:</p>
+                    <ul
+                        style="padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 9px; list-style-type: square;">
+                        <li>Direct modifications inside core integration targets were systematically blocked.</li>
+                        <li>Feature branches required strict adherence to specific identifiers (e.g.,
+                            `feature/T-27-voice-messages`).</li>
+                        <li>Merging code updates required mandatory technical check-offs and structural reviews to
+                            prevent build breaks.</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: rgba(5,7,15,0.2);">
+                    <h3 style="font-size: 18px; margin-bottom: 14px; color: #14b8a6;"><i class="fas fa-chart-gantt"></i>
+                        ClickUp Space Backlog Orchestration</h3>
+                    <p style="font-size: 14px; margin-bottom: 16px;">The product roadmap was systematically split into
+                        distinct development sprints using ClickUp boards:</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 11px; font-size: 13px;">
+                        <div
+                            style="background: #05070f; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; border: 1px solid #1e293b;">
+                            <span><i class="fas fa-folder" style="color:#14b8a6; margin-right:6px;"></i> Feature Task
+                                Backlog</span>
+                            <span style="color:#64748b; font-family:monospace;">Complexity Estimations</span>
+                        </div>
+                        <div
+                            style="background: #05070f; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; border: 1px solid #1e293b;">
+                            <span><i class="fas fa-bolt" style="color:#eab308; margin-right:6px;"></i> Rapid Iteration
+                                Sprint Tracks</span>
+                            <span style="color:#eab308; font-family:monospace;">Continuous Deployments</span>
+                        </div>
+                        <div
+                            style="background: #05070f; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; border: 1px solid #1e293b;">
+                            <span><i class="fas fa-shield-halved" style="color:#22c55e; margin-right:6px;"></i> QA
+                                Validation Pass</span>
+                            <span style="color:#22c55e; font-family:monospace;">Zero-Defect Sign-off</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>SPEAKER: SARA GETACHEW (SCRUM MASTER)</span>
+            <span>SEGMENT 7: SCRUM INTERACTION LOGISTICS</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <span class="tagline">Engineering Summary</span>
+            <h2>Lessons Learned & Architectural Key Takeaways</h2>
+        </div>
+        <div class="container">
+            <div class="grid-4">
+                <div class="card" style="background: rgba(5,7,15,0.3);">
+                    <i class="fas fa-database" style="font-size: 22px; color: #14b8a6; margin-bottom: 10px;"></i>
+                    <h4 style="font-size: 14px; margin-bottom: 6px;">Relational Scalability</h4>
+                    <p style="font-size: 12.5px; color: #94a3b8;">Managing 15 tables emphasized the importance of using
+                        foreign keys and proper normalization over unstructured object collections.</p>
+                </div>
+                <div class="card" style="background: rgba(5,7,15,0.3);">
+                    <i class="fas fa-code-branch" style="font-size: 22px; color: #a855f7; margin-bottom: 10px;"></i>
+                    <h4 style="font-size: 14px; margin-bottom: 6px;">Branch Governance</h4>
+                    <p style="font-size: 12.5px; color: #94a3b8;">Coordinating code contributions from 13 engineers
+                        underscored the value of maintaining isolated, modular directory paths.</p>
+                </div>
+                <div class="card" style="background: rgba(5,7,15,0.3);">
+                    <i class="fas fa-brain" style="font-size: 22px; color: #3b82f6; margin-bottom: 10px;"></i>
+                    <h4 style="font-size: 14px; margin-bottom: 6px;">Gemini RAG Precision</h4>
+                    <p style="font-size: 12.5px; color: #94a3b8;">Fine-tuning vector searches taught us that clean text
+                        chunking boundaries are vital for fast, accurate AI context matching.</p>
+                </div>
+                <div class="card" style="background: rgba(5,7,15,0.3);">
+                    <i class="fas fa-spinner" style="font-size: 22px; color: #f43f5e; margin-bottom: 10px;"></i>
+                    <h4 style="font-size: 14px; margin-bottom: 6px;">Asynchronous Design</h4>
+                    <p style="font-size: 12.5px; color: #94a3b8;">Implementing background file uploads kept the client
+                        view responsive, even during heavy multipart network requests.</p>
+                </div>
+            </div>
+
+            <div
+                style="background: rgba(20,184,166,0.04); border: 1px solid rgba(20,184,166,0.18); border-radius: 8px; padding: 18px; margin-top: 35px; display: flex; align-items: center; gap: 20px;">
+                <i class="fas fa-circle-exclamation" style="color: #14b8a6; font-size: 26px;"></i>
+                <p style="font-size: 14px; color: #cbd5e1; margin: 0;"><strong>Engineering Summary:</strong> Scaling a
+                    collaborative repository successfully relies heavily on automated relational data scripts, strict
+                    branch management, and well-enforced database models.</p>
+            </div>
+        </div>
+        <div class="presenter-banner">
+            <span>EVANGADI AI FORUM</span>
+            <span>SEGMENT 8: SYSTEM RETROSPECTIVE CLOSURE</span>
+        </div>
+    </div>
+
+
+    <div class="slide"
+        style="justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0b0f19 0%, #05070f 100%);">
+        <h2 style="font-size: 52px; margin-bottom: 12px; letter-spacing: -1.5px;">Floor Open for Questions</h2>
+        <p
+            style="font-size: 16px; color: #14b8a6; margin-bottom: 45px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; max-width: 900px; line-height: 1.5;">
+            "A full-stack community Q&A system powered by Google Gemini AI, RAG pipelines, and real-time community
+            features — built beyond bootcamp requirements."
+        </p>
+
+        <div class="grid-3" style="width: 900px; text-align: left;">
+            <div
+                style="background: rgba(255,255,255,0.01); padding: 22px; border-radius: 8px; border-left: 3px solid #14b8a6; border: 1px solid rgba(255,255,255,0.02); border-left: 3px solid #14b8a6;">
+                <span style="font-size: 11px; color:#64748b; font-weight:600; letter-spacing: 0.5px;">GEMINI & RAG
+                    STORAGE</span>
+                <p style="color:#ffffff; font-size:13.5px; margin-top:5px; line-height:1.4;">15 Normalized Production
+                    Tables Driving Automated Vector & Relational Synchronization</p>
+            </div>
+            <div
+                style="background: rgba(255,255,255,0.01); padding: 22px; border-radius: 8px; border-left: 3px solid #3b82f6; border: 1px solid rgba(255,255,255,0.02); border-left: 3px solid #3b82f6;">
+                <span style="font-size: 11px; color:#64748b; font-weight:600; letter-spacing: 0.5px;">AGILE
+                    STRATEGY</span>
+                <p style="color:#ffffff; font-size:13.5px; margin-top:5px; line-height:1.4;">Task Dependencies and
+                    Milestones Fully Monitored and Checked Off on ClickUp Boards</p>
+            </div>
+            <div
+                style="background: rgba(255,255,255,0.01); padding: 22px; border-radius: 8px; border-left: 3px solid #a855f7; border: 1px solid rgba(255,255,255,0.02); border-left: 3px solid #a855f7;">
+                <span style="font-size: 11px; color:#64748b; font-weight:600; letter-spacing: 0.5px;">UPGRADED
+                    DESIGN</span>
+                <p style="color:#ffffff; font-size:13.5px; margin-top:5px; line-height:1.4;">Voice Recording Streams,
+                    Bookmarks, and Dynamic Controls Built Beyond Base Core Targets</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 55px; font-family: monospace; font-size: 13.5px; color: #475569; letter-spacing: 0.5px;">
+            Target Repository: https://github.com/Sara716g/evangadi-ai-forumgroup3.git</p>
+    </div>
+
+</body>
+
+</html>
